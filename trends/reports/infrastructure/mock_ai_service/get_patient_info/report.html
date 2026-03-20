@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trend Report — aws_patient_info_trend</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --border: #30363d;
+    --text: #e6edf3; --dim: #8b949e; --green: #3fb950;
+    --yellow: #d29922; --red: #f85149; --blue: #58a6ff;
+    --purple: #bc8cff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; padding: 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; margin-bottom: 8px; }
+  h2 { font-size: 1.3rem; margin: 32px 0 16px; color: var(--blue); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .meta { color: var(--dim); font-size: 0.9rem; margin-bottom: 24px; }
+  .score-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 1.1rem; }
+  .score-green { background: rgba(63,185,80,0.15); color: var(--green); }
+  .score-yellow { background: rgba(210,153,34,0.15); color: var(--yellow); }
+  .score-red { background: rgba(248,81,73,0.15); color: var(--red); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+  .chart-container { position: relative; height: 300px; }
+  .chart-container-sm { position: relative; height: 200px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--dim); font-weight: 600; }
+  .score-cell { font-weight: 600; font-family: 'SFMono-Regular', Consolas, monospace; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .flex-row { display: flex; gap: 20px; margin-bottom: 4px; }
+  .flex-row > .flex-col { flex: 1; min-width: 0; }
+  .stable { color: var(--green); }
+  .unstable { color: var(--red); }
+  .diff-exp { color: var(--green); font-size: 0.8rem; }
+  .diff-act { color: var(--red); font-size: 0.8rem; }
+  select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; font-size: 0.9rem; cursor: pointer; }
+  select:focus { outline: 1px solid var(--blue); }
+  @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } .flex-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>📊 aws_patient_info_trend</h1>
+<p class="meta">7 runs · Latest: run_6 · 2026-03-20T16:30:02.196091</p>
+<span class="score-badge score-yellow">Overall: 89.53%</span>
+
+<h2>Overall Score Trend</h2>
+<div class="card">
+  <div class="chart-container">
+    <canvas id="overallChart"></canvas>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById('overallChart'), {
+  type: 'line',
+  data: {
+    labels: ["Run 0", "Run 1", "Run 2", "Run 3", "Run 4", "Run 5", "Run 6"],
+    datasets: [{
+      label: 'Overall Score',
+      data: [0.8381, 0.8381, 0.8381, 0.881, 0.8953, 0.8953, 0.8953],
+      borderColor: '#58a6ff',
+      backgroundColor: 'rgba(88,166,255,0.1)',
+      fill: true,
+      tension: 0.3,
+      pointRadius: 5,
+      pointBackgroundColor: ["#d29922", "#d29922", "#d29922", "#d29922", "#d29922", "#d29922", "#d29922"],
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { min: 0, max: 1, ticks: { color: '#8b949e', callback: v => (v*100).toFixed(0)+'%' }, grid: { color: '#30363d' } }, x: { ticks: { color: '#8b949e' }, grid: { color: '#30363d' } } },
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+
+<div class="flex-row">
+  <div class="flex-col">
+<h2>Field Score Trends</h2>
+<div class="card">
+  <div class="chart-container">
+    <canvas id="fieldChart"></canvas>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById('fieldChart'), {
+  type: 'line',
+  data: {
+    labels: ["Run 0", "Run 1", "Run 2", "Run 3", "Run 4", "Run 5", "Run 6"],
+    datasets: [{"label": "address.city", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#58a6ff", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "address.country", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#3fb950", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "address.street", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#d29922", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "age", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#f85149", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[0].date_of_diagnosis", "data": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "borderColor": "#bc8cff", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[0].icd_code", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#f0883e", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[0].name", "data": [0.8333, 0.8333, 0.8333, 0.8333, 0.9494, 0.9494, 0.9494], "borderColor": "#a5d6ff", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[1].date_of_diagnosis", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#7ee787", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[1].icd_code", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#ffd33d", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[1].name", "data": [0.5, 0.5, 0.5, 0.5, 0.7842, 0.7842, 0.7842], "borderColor": "#ff7b72", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[2].date_of_diagnosis", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#d2a8ff", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[2].icd_code", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#ffa657", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "diagnostics[2].name", "data": [0.4, 0.4, 0.4, 1.0, 0.8001, 0.8001, 0.8001], "borderColor": "#79c0ff", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}, {"label": "name", "data": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "borderColor": "#56d364", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { min: 0, max: 1, ticks: { color: '#8b949e', callback: v => (v*100).toFixed(0)+'%' }, grid: { color: '#30363d' } }, x: { ticks: { color: '#8b949e' }, grid: { color: '#30363d' } } },
+    plugins: { legend: { labels: { color: '#e6edf3', font: { size: 11 } }, position: 'bottom' } }
+  }
+});
+</script></div>
+  <div class="flex-col">
+<h2>Per-Item Score Trends</h2>
+<div class="card">
+  <div class="chart-container">
+    <canvas id="itemChart"></canvas>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById('itemChart'), {
+  type: 'line',
+  data: {
+    labels: ["Run 0", "Run 1", "Run 2", "Run 3", "Run 4", "Run 5", "Run 6"],
+    datasets: [{"label": "Maria Gonzalez", "data": [0.8381, 0.8381, 0.8381, 0.881, 0.8953, 0.8953, 0.8953], "borderColor": "#58a6ff", "backgroundColor": "transparent", "tension": 0.3, "pointRadius": 3, "borderWidth": 2}]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { min: 0, max: 1, ticks: { color: '#8b949e', callback: v => (v*100).toFixed(0)+'%' }, grid: { color: '#30363d' } }, x: { ticks: { color: '#8b949e' }, grid: { color: '#30363d' } } },
+    plugins: { legend: { labels: { color: '#e6edf3', font: { size: 11 } }, position: 'bottom' } }
+  }
+});
+</script></div>
+</div>
+
+<div class="flex-row">
+  <div class="flex-col">
+<h2>Field Scores (Mean)</h2>
+<div class="card">
+  <div class="chart-container">
+    <canvas id="fieldBarChart"></canvas>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById('fieldBarChart'), {
+  type: 'bar',
+  data: {
+    labels: ["diagnostics[0].date_of_diagnosis", "diagnostics[1].name", "diagnostics[2].name", "diagnostics[0].name", "name", "age", "address.street", "address.city", "address.country", "diagnostics[0].icd_code", "diagnostics[1].icd_code", "diagnostics[1].date_of_diagnosis", "diagnostics[2].icd_code", "diagnostics[2].date_of_diagnosis"],
+    datasets: [{
+      label: 'Mean Score',
+      data: [0.0, 0.6218, 0.6572, 0.8831, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+      backgroundColor: ["#f85149", "#d29922", "#d29922", "#d29922", "#3fb950", "#3fb950", "#3fb950", "#3fb950", "#3fb950", "#3fb950", "#3fb950", "#3fb950", "#3fb950", "#3fb950"],
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    indexAxis: 'y',
+    scales: { x: { min: 0, max: 1, ticks: { color: '#8b949e', callback: v => (v*100).toFixed(0)+'%' }, grid: { color: '#30363d' } }, y: { ticks: { color: '#e6edf3', font: { size: 10 } }, grid: { display: false } } },
+    plugins: { legend: { display: false } }
+  }
+});
+</script></div>
+  <div class="flex-col">
+<h2>Field Stability</h2>
+<div class="card" style="overflow-x:auto;">
+  <table>
+    <thead><tr><th></th><th>Field</th><th>Mean</th><th>Std</th><th>Min</th><th>Max</th></tr></thead>
+    <tbody><tr><td><span class="stable">● stable</span></td><td>address.city</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>address.country</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>address.street</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>age</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>diagnostics[0].date_of_diagnosis</td><td class="score-cell unstable">0.00%</td><td class="score-cell">0.000</td><td class="score-cell">0.00%</td><td class="score-cell">0.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>diagnostics[0].icd_code</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>diagnostics[0].name</td><td class="score-cell ">88.31%</td><td class="score-cell">0.062</td><td class="score-cell">83.33%</td><td class="score-cell">94.94%</td></tr><tr><td><span class="stable">● stable</span></td><td>diagnostics[1].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>diagnostics[1].icd_code</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="unstable">● unstable</span></td><td>diagnostics[1].name</td><td class="score-cell ">62.18%</td><td class="score-cell">0.152</td><td class="score-cell">50.00%</td><td class="score-cell">78.42%</td></tr><tr><td><span class="stable">● stable</span></td><td>diagnostics[2].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>diagnostics[2].icd_code</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="unstable">● unstable</span></td><td>diagnostics[2].name</td><td class="score-cell ">65.72%</td><td class="score-cell">0.251</td><td class="score-cell">40.00%</td><td class="score-cell">100.00%</td></tr><tr><td><span class="stable">● stable</span></td><td>name</td><td class="score-cell stable">100.00%</td><td class="score-cell">0.000</td><td class="score-cell">100.00%</td><td class="score-cell">100.00%</td></tr></tbody>
+  </table>
+</div></div>
+</div>
+
+<h2>Run Detail
+  <select id="runSelect" onchange="switchRun(this.value)" style="margin-left:12px;">
+    <option value="0">Run 0 — 84%</option><option value="1">Run 1 — 84%</option><option value="2">Run 2 — 84%</option><option value="3">Run 3 — 88%</option><option value="4">Run 4 — 90%</option><option value="5">Run 5 — 90%</option><option value="6" selected>Run 6 — 90%</option>
+  </select>
+</h2>
+<div class="card" style="overflow-x:auto;">
+  <div class="run-panel" id="runPanel0" style="display:none"><table><thead><tr><th>Item</th><th>Field</th><th>Score</th><th>Diff</th></tr></thead><tbody><tr><td>Maria Gonzalez</td><td>name</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>age</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.street</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.city</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.country</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].name</td><td class="score-cell ">83.33%</td><td><br><span class="diff-exp">exp: Right shoulder rotator cuff tear</span><br><span class="diff-act">act: Right shoulder rotator cuff tear — full-thickness</span></td></tr><tr><td></td><td>diagnostics[0].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].date_of_diagnosis</td><td class="score-cell unstable">0.00%</td><td><br><span class="diff-exp">exp: 2025-05-28</span><br><span class="diff-act">act: None</span></td></tr><tr><td></td><td>diagnostics[1].name</td><td class="score-cell unstable">50.00%</td><td><br><span class="diff-exp">exp: Lumbar radiculopathy</span><br><span class="diff-act">act: Lumbar radiculopathy — chronic, L4-L5 level</span></td></tr><tr><td></td><td>diagnostics[1].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[1].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].name</td><td class="score-cell unstable">40.00%</td><td><br><span class="diff-exp">exp: Essential hypertension</span><br><span class="diff-act">act: Essential hypertension — controlled on current medication regimen</span></td></tr><tr><td></td><td>diagnostics[2].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr></tbody></table></div><div class="run-panel" id="runPanel1" style="display:none"><table><thead><tr><th>Item</th><th>Field</th><th>Score</th><th>Diff</th></tr></thead><tbody><tr><td>Maria Gonzalez</td><td>name</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>age</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.street</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.city</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.country</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].name</td><td class="score-cell ">83.33%</td><td><br><span class="diff-exp">exp: Right shoulder rotator cuff tear</span><br><span class="diff-act">act: Right shoulder rotator cuff tear — full-thickness</span></td></tr><tr><td></td><td>diagnostics[0].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].date_of_diagnosis</td><td class="score-cell unstable">0.00%</td><td><br><span class="diff-exp">exp: 2025-05-28</span><br><span class="diff-act">act: None</span></td></tr><tr><td></td><td>diagnostics[1].name</td><td class="score-cell unstable">50.00%</td><td><br><span class="diff-exp">exp: Lumbar radiculopathy</span><br><span class="diff-act">act: Lumbar radiculopathy — chronic, L4-L5 level</span></td></tr><tr><td></td><td>diagnostics[1].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[1].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].name</td><td class="score-cell unstable">40.00%</td><td><br><span class="diff-exp">exp: Essential hypertension</span><br><span class="diff-act">act: Essential hypertension — controlled on current medication regimen</span></td></tr><tr><td></td><td>diagnostics[2].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr></tbody></table></div><div class="run-panel" id="runPanel2" style="display:none"><table><thead><tr><th>Item</th><th>Field</th><th>Score</th><th>Diff</th></tr></thead><tbody><tr><td>Maria Gonzalez</td><td>name</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>age</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.street</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.city</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.country</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].name</td><td class="score-cell ">83.33%</td><td><br><span class="diff-exp">exp: Right shoulder rotator cuff tear</span><br><span class="diff-act">act: Right shoulder rotator cuff tear — full-thickness</span></td></tr><tr><td></td><td>diagnostics[0].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].date_of_diagnosis</td><td class="score-cell unstable">0.00%</td><td><br><span class="diff-exp">exp: 2025-05-28</span><br><span class="diff-act">act: None</span></td></tr><tr><td></td><td>diagnostics[1].name</td><td class="score-cell unstable">50.00%</td><td><br><span class="diff-exp">exp: Lumbar radiculopathy</span><br><span class="diff-act">act: Lumbar radiculopathy — chronic, L4-L5 level</span></td></tr><tr><td></td><td>diagnostics[1].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[1].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].name</td><td class="score-cell unstable">40.00%</td><td><br><span class="diff-exp">exp: Essential hypertension</span><br><span class="diff-act">act: Essential hypertension — controlled on current medication regimen</span></td></tr><tr><td></td><td>diagnostics[2].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr></tbody></table></div><div class="run-panel" id="runPanel3" style="display:none"><table><thead><tr><th>Item</th><th>Field</th><th>Score</th><th>Diff</th></tr></thead><tbody><tr><td>Maria Gonzalez</td><td>name</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>age</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.street</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.city</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.country</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].name</td><td class="score-cell ">83.33%</td><td><br><span class="diff-exp">exp: Right shoulder rotator cuff tear</span><br><span class="diff-act">act: Right shoulder rotator cuff tear — full-thickness</span></td></tr><tr><td></td><td>diagnostics[0].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].date_of_diagnosis</td><td class="score-cell unstable">0.00%</td><td><br><span class="diff-exp">exp: 2025-05-28</span><br><span class="diff-act">act: None</span></td></tr><tr><td></td><td>diagnostics[1].name</td><td class="score-cell unstable">50.00%</td><td><br><span class="diff-exp">exp: Lumbar radiculopathy</span><br><span class="diff-act">act: Lumbar radiculopathy — chronic, L4-L5 level</span></td></tr><tr><td></td><td>diagnostics[1].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[1].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].name</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr></tbody></table></div><div class="run-panel" id="runPanel4" style="display:none"><table><thead><tr><th>Item</th><th>Field</th><th>Score</th><th>Diff</th></tr></thead><tbody><tr><td>Maria Gonzalez</td><td>name</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>age</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.street</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.city</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.country</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].name</td><td class="score-cell stable">94.94%</td><td><br><span class="diff-exp">exp: Right shoulder rotator cuff tear</span><br><span class="diff-act">act: Right shoulder rotator cuff tear — full-thickness</span></td></tr><tr><td></td><td>diagnostics[0].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].date_of_diagnosis</td><td class="score-cell unstable">0.00%</td><td><br><span class="diff-exp">exp: 2025-05-28</span><br><span class="diff-act">act: None</span></td></tr><tr><td></td><td>diagnostics[1].name</td><td class="score-cell ">78.42%</td><td><br><span class="diff-exp">exp: Lumbar radiculopathy</span><br><span class="diff-act">act: Lumbar radiculopathy — chronic, L4-L5 level</span></td></tr><tr><td></td><td>diagnostics[1].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[1].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].name</td><td class="score-cell ">80.01%</td><td><br><span class="diff-exp">exp: Essential hypertension</span><br><span class="diff-act">act: Essential hypertension — controlled on current medication regimen</span></td></tr><tr><td></td><td>diagnostics[2].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr></tbody></table></div><div class="run-panel" id="runPanel5" style="display:none"><table><thead><tr><th>Item</th><th>Field</th><th>Score</th><th>Diff</th></tr></thead><tbody><tr><td>Maria Gonzalez</td><td>name</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>age</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.street</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.city</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.country</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].name</td><td class="score-cell stable">94.94%</td><td><br><span class="diff-exp">exp: Right shoulder rotator cuff tear</span><br><span class="diff-act">act: Right shoulder rotator cuff tear — full-thickness</span></td></tr><tr><td></td><td>diagnostics[0].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].date_of_diagnosis</td><td class="score-cell unstable">0.00%</td><td><br><span class="diff-exp">exp: 2025-05-28</span><br><span class="diff-act">act: None</span></td></tr><tr><td></td><td>diagnostics[1].name</td><td class="score-cell ">78.42%</td><td><br><span class="diff-exp">exp: Lumbar radiculopathy</span><br><span class="diff-act">act: Lumbar radiculopathy — chronic, L4-L5 level</span></td></tr><tr><td></td><td>diagnostics[1].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[1].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].name</td><td class="score-cell ">80.01%</td><td><br><span class="diff-exp">exp: Essential hypertension</span><br><span class="diff-act">act: Essential hypertension — controlled on current medication regimen</span></td></tr><tr><td></td><td>diagnostics[2].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr></tbody></table></div><div class="run-panel" id="runPanel6" style="display:block"><table><thead><tr><th>Item</th><th>Field</th><th>Score</th><th>Diff</th></tr></thead><tbody><tr><td>Maria Gonzalez</td><td>name</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>age</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.street</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.city</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>address.country</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].name</td><td class="score-cell stable">94.94%</td><td><br><span class="diff-exp">exp: Right shoulder rotator cuff tear</span><br><span class="diff-act">act: Right shoulder rotator cuff tear — full-thickness</span></td></tr><tr><td></td><td>diagnostics[0].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[0].date_of_diagnosis</td><td class="score-cell unstable">0.00%</td><td><br><span class="diff-exp">exp: 2025-05-28</span><br><span class="diff-act">act: None</span></td></tr><tr><td></td><td>diagnostics[1].name</td><td class="score-cell ">78.42%</td><td><br><span class="diff-exp">exp: Lumbar radiculopathy</span><br><span class="diff-act">act: Lumbar radiculopathy — chronic, L4-L5 level</span></td></tr><tr><td></td><td>diagnostics[1].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[1].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].name</td><td class="score-cell ">80.01%</td><td><br><span class="diff-exp">exp: Essential hypertension</span><br><span class="diff-act">act: Essential hypertension — controlled on current medication regimen</span></td></tr><tr><td></td><td>diagnostics[2].icd_code</td><td class="score-cell stable">100.00%</td><td></td></tr><tr><td></td><td>diagnostics[2].date_of_diagnosis</td><td class="score-cell stable">100.00%</td><td></td></tr></tbody></table></div>
+</div>
+<script>
+function switchRun(idx) {
+  document.querySelectorAll('.run-panel').forEach(p => p.style.display = 'none');
+  document.getElementById('runPanel' + idx).style.display = 'block';
+}
+</script>
+
+</div>
+</body>
+</html>

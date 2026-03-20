@@ -1,0 +1,54 @@
+{
+  "test_id": "aws_medications_trend",
+  "timestamp": "2026-03-20T16:11:10.791246",
+  "run_index": 0,
+  "item_results": [
+    {
+      "index": 0,
+      "field_scores": [
+        {
+          "field_name": "name",
+          "score": 1.0,
+          "expected": "Gabapentin",
+          "actual": "Gabapentin"
+        },
+        {
+          "field_name": "dosage",
+          "score": 1.0,
+          "expected": "300 mg",
+          "actual": "300 mg"
+        },
+        {
+          "field_name": "frequency",
+          "score": 1.0,
+          "expected": "three times daily",
+          "actual": "three times daily"
+        },
+        {
+          "field_name": "route",
+          "score": 1.0,
+          "expected": "oral",
+          "actual": "oral"
+        },
+        {
+          "field_name": "prescribing_provider",
+          "score": 0.9447944164276123,
+          "expected": "Dr. Lisa Ramirez",
+          "actual": "Dr. Lisa Ramirez, MD"
+        },
+        {
+          "field_name": "date_prescribed",
+          "score": 1.0,
+          "expected": "2025-09-15",
+          "actual": "2025-09-15"
+        },
+        {
+          "field_name": "reason",
+          "score": 0.619372546672821,
+          "expected": "neuropathic pain",
+          "actual": "neuropathic pain management for chronic radiculopathy following lumbar decompression surgery"
+        }
+      ]
+    }
+  ]
+}

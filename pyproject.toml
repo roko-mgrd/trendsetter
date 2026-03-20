@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trendsetter"
+version = "0.1.0"
+description = "Scoring & benchmarking engine for AI extraction quality"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0",
+    "aiobotocore>=2.0",
+    "sentence-transformers>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.setuptools]
+package-dir = {"trendsetter" = "."}
+packages = [
+    "trendsetter",
+    "trendsetter.engine",
+    "trendsetter.engine.reports",
+    "trendsetter.example_service",
+    "trendsetter.example_service.infrastructure",
+    "trendsetter.trends",
+    "trendsetter.trends.infrastructure",
+    "trendsetter.trends.infrastructure.mock_ai_service",
+    "trendsetter.trends.infrastructure.mock_ai_service.get_procedures",
+    "trendsetter.trends.models",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = [".."]
+testpaths = ["trends"]
+
+[tool.pyright]
+pythonPlatform = "All"
+extraPaths = [".."]
+reportAttributeAccessIssue = false

@@ -1,0 +1,166 @@
+{
+  "test_id": "aws_procedures_trend",
+  "timestamp": "2026-03-20T14:51:06.566141",
+  "run_index": 8,
+  "item_results": [
+    {
+      "index": 0,
+      "field_scores": [
+        {
+          "field_name": "name",
+          "score": 1.0,
+          "expected": "Right shoulder arthroscopic rotator cuff repair",
+          "actual": "Right shoulder arthroscopic rotator cuff repair"
+        },
+        {
+          "field_name": "short_description",
+          "score": 0.7537374496459961,
+          "expected": "Arthroscopic repair of a full-thickness supraspinatus tendon tear of the right shoulder using a double-row suture anchor technique.",
+          "actual": "Arthroscopic surgical repair of a full-thickness rotator cuff tear in the right shoulder"
+        },
+        {
+          "field_name": "long_description",
+          "score": 0.885509729385376,
+          "expected": "The patient was placed in the beach chair position under general anesthesia. A posterior portal was established and the arthroscope was introduced into the glenohumeral joint, revealing a full-thickness tear of the supraspinatus tendon measuring approximately 2 cm. The torn edge was debrided, the greater tuberosity prepared with a burr, and two suture anchors were placed. The tendon was repaired using a double-row technique. The joint was irrigated and portals closed with nylon sutures. The patient tolerated the procedure well.",
+          "actual": "Full-thickness tear of supraspinatus tendon measuring approximately 2 cm repaired arthroscopically. Posterior portal established, arthroscope introduced, full-thickness supraspinatus tear identified and debrided, two suture anchors placed using double-row repair technique, portals closed with nylon sutures. Performed in beach chair position under general anesthesia. Patient tolerated procedure well and taken to recovery in stable condition."
+        },
+        {
+          "field_name": "type",
+          "score": 1.0,
+          "expected": "procedures__surgeries",
+          "actual": "procedures__surgeries"
+        },
+        {
+          "field_name": "speciality",
+          "score": 0.0,
+          "expected": "Orthopedics",
+          "actual": "Orthopedic Surgery"
+        },
+        {
+          "field_name": "provider",
+          "score": 0.9621677398681641,
+          "expected": "Dr. Robert Chen",
+          "actual": "Dr. Robert Chen, MD"
+        },
+        {
+          "field_name": "facility",
+          "score": 1.0,
+          "expected": "Southwest Orthopedic Center",
+          "actual": "Southwest Orthopedic Center"
+        },
+        {
+          "field_name": "date_of_treatment",
+          "score": 1.0,
+          "expected": "2025-06-12",
+          "actual": "2025-06-12"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "field_scores": [
+        {
+          "field_name": "name",
+          "score": 1.0,
+          "expected": "Right shoulder diagnostic arthroscopy and subacromial decompression",
+          "actual": "Right shoulder diagnostic arthroscopy and subacromial decompression"
+        },
+        {
+          "field_name": "short_description",
+          "score": 0.9928739070892334,
+          "expected": "Diagnostic arthroscopy of the right shoulder with subacromial decompression.",
+          "actual": "Diagnostic arthroscopy of right shoulder with subacromial decompression"
+        },
+        {
+          "field_name": "long_description",
+          "score": 0.0,
+          "expected": null,
+          "actual": "Diagnostic arthroscopy of the right shoulder combined with subacromial decompression procedure. Documented in prior surgical history."
+        },
+        {
+          "field_name": "type",
+          "score": 1.0,
+          "expected": "procedures__surgeries",
+          "actual": "procedures__surgeries"
+        },
+        {
+          "field_name": "speciality",
+          "score": 0.0,
+          "expected": "Orthopedics",
+          "actual": "Orthopedic Surgery"
+        },
+        {
+          "field_name": "provider",
+          "score": 1.0,
+          "expected": "Dr. Chen",
+          "actual": "Dr. Chen"
+        },
+        {
+          "field_name": "facility",
+          "score": 1.0,
+          "expected": "Southwest Orthopedic Center",
+          "actual": "Southwest Orthopedic Center"
+        },
+        {
+          "field_name": "date_of_treatment",
+          "score": 1.0,
+          "expected": "2024-11-05",
+          "actual": "2024-11-05"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "field_scores": [
+        {
+          "field_name": "name",
+          "score": 1.0,
+          "expected": "Lumbar epidural steroid injection at L4-L5",
+          "actual": "Lumbar epidural steroid injection at L4-L5"
+        },
+        {
+          "field_name": "short_description",
+          "score": 0.877433180809021,
+          "expected": "Epidural steroid injection at the L4-L5 level of the lumbar spine.",
+          "actual": "Epidural steroid injection at L4-L5 level for pain management"
+        },
+        {
+          "field_name": "long_description",
+          "score": 0.9740958213806152,
+          "expected": "Lumbar epidural steroid injection administered at the L4-L5 level for pain managment.",
+          "actual": "Lumbar epidural steroid injection performed at the L4-L5 level for pain management purposes. Documented in prior surgical history."
+        },
+        {
+          "field_name": "type",
+          "score": 1.0,
+          "expected": "procedures__injections",
+          "actual": "procedures__injections"
+        },
+        {
+          "field_name": "speciality",
+          "score": 0.0,
+          "expected": "Anesthesiology",
+          "actual": "Pain Management"
+        },
+        {
+          "field_name": "provider",
+          "score": 0.9999999403953552,
+          "expected": "Dr. Williams",
+          "actual": "Dr. Williams"
+        },
+        {
+          "field_name": "facility",
+          "score": 1.0,
+          "expected": "Pain Management Associates",
+          "actual": "Pain Management Associates"
+        },
+        {
+          "field_name": "date_of_treatment",
+          "score": 1.0,
+          "expected": "2023-08-20",
+          "actual": "2023-08-20"
+        }
+      ]
+    }
+  ]
+}

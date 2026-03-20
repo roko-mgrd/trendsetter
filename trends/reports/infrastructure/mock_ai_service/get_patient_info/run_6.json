@@ -1,0 +1,96 @@
+{
+  "test_id": "aws_patient_info_trend",
+  "timestamp": "2026-03-20T16:30:02.196091",
+  "run_index": 6,
+  "item_results": [
+    {
+      "index": 0,
+      "field_scores": [
+        {
+          "field_name": "name",
+          "score": 1.0,
+          "expected": "Maria Gonzalez",
+          "actual": "Maria Gonzalez"
+        },
+        {
+          "field_name": "age",
+          "score": 1.0,
+          "expected": "47",
+          "actual": "47"
+        },
+        {
+          "field_name": "address.street",
+          "score": 1.0,
+          "expected": "1420 Mesa Drive",
+          "actual": "1420 Mesa Drive"
+        },
+        {
+          "field_name": "address.city",
+          "score": 1.0,
+          "expected": "Tucson",
+          "actual": "Tucson"
+        },
+        {
+          "field_name": "address.country",
+          "score": 1.0,
+          "expected": "United States",
+          "actual": "United States"
+        },
+        {
+          "field_name": "diagnostics[0].name",
+          "score": 0.9493697285652161,
+          "expected": "Right shoulder rotator cuff tear",
+          "actual": "Right shoulder rotator cuff tear \u2014 full-thickness"
+        },
+        {
+          "field_name": "diagnostics[0].icd_code",
+          "score": 1.0,
+          "expected": "M75.110",
+          "actual": "M75.110"
+        },
+        {
+          "field_name": "diagnostics[0].date_of_diagnosis",
+          "score": 0.0,
+          "expected": "2025-05-28",
+          "actual": null
+        },
+        {
+          "field_name": "diagnostics[1].name",
+          "score": 0.7842315435409546,
+          "expected": "Lumbar radiculopathy",
+          "actual": "Lumbar radiculopathy \u2014 chronic, L4-L5 level"
+        },
+        {
+          "field_name": "diagnostics[1].icd_code",
+          "score": 1.0,
+          "expected": "M54.17",
+          "actual": "M54.17"
+        },
+        {
+          "field_name": "diagnostics[1].date_of_diagnosis",
+          "score": 1.0,
+          "expected": "2023-08-10",
+          "actual": "2023-08-10"
+        },
+        {
+          "field_name": "diagnostics[2].name",
+          "score": 0.8000929355621338,
+          "expected": "Essential hypertension",
+          "actual": "Essential hypertension \u2014 controlled on current medication regimen"
+        },
+        {
+          "field_name": "diagnostics[2].icd_code",
+          "score": 1.0,
+          "expected": "I10",
+          "actual": "I10"
+        },
+        {
+          "field_name": "diagnostics[2].date_of_diagnosis",
+          "score": 1.0,
+          "expected": "2020-03-15",
+          "actual": "2020-03-15"
+        }
+      ]
+    }
+  ]
+}
